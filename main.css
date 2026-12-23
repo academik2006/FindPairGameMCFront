@@ -1,0 +1,482 @@
+/* Игра «Найди пару» — стили (мобильный экран 375×734, тянется под любой WebApp) */
+
+@font-face {
+    font-family: 'Commissioner';
+    src: url('fonts/commissioner.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Commissioner';
+    src: url('fonts/commissioner_bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+}
+
+body {
+    font-family: 'Commissioner', Arial, Helvetica, sans-serif;
+    color: #143f6b;
+    background: #fde3f0;
+    overflow: hidden;
+    touch-action: manipulation;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.app {
+    position: relative;
+    width: 100%;
+    max-width: 430px;
+    height: 100vh;
+    height: 100dvh;
+    margin: 0 auto;
+    background: url('pic/bg_cover.png') center / cover no-repeat;
+    overflow: hidden;
+}
+
+/* ---------- Экраны ---------- */
+
+.screen {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 16px 24px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .18s ease;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.screen.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+#screen-game {
+    background: url('pic/bg_game.png') center / cover no-repeat;
+}
+
+/* ---------- Общие элементы ---------- */
+
+.logo {
+    width: 125px;
+    height: 56px;
+    margin-top: 22px;
+    object-fit: contain;
+    flex: none;
+}
+
+.title {
+    margin: 18px 0 0;
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.02;
+    color: #1396da;
+    text-align: center;
+    flex: none;
+}
+
+.title-sm {
+    margin-top: 14px;
+    font-size: 20px;
+    line-height: 1.2;
+    color: #104a73;
+}
+
+.title-md {
+    margin-top: 14px;
+    font-size: 28px;
+    line-height: 1.1;
+    color: #104a73;
+}
+
+.subtitle {
+    margin: 8px 0 0;
+    font-size: 15px;
+    line-height: 1.3;
+    color: #55768d;
+    text-align: center;
+    flex: none;
+}
+
+.art {
+    flex: none;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.art-cover {
+    width: 315px;
+    margin-top: 22px;
+}
+
+.art-rules {
+    width: 231px;
+    margin-top: 12px;
+}
+
+.art-shark {
+    width: 182px;
+    margin-top: 6px;
+}
+
+.art-lose {
+    width: 178px;
+    margin-top: 18px;
+}
+
+.btn-img {
+    display: block;
+    width: 315px;
+    max-width: 100%;
+    flex: none;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+    transition: transform .08s ease, opacity .08s ease;
+}
+
+.btn-img img {
+    display: block;
+    width: 100%;
+    height: auto;
+    pointer-events: none;
+}
+
+.btn-img:active {
+    transform: scale(.98);
+    opacity: .92;
+}
+
+.btn-row {
+    width: 100%;
+    margin-top: auto;
+    padding-top: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    flex: none;
+}
+
+/* ---------- Экран правил ---------- */
+
+.rules-plate {
+    width: 315px;
+    max-width: 100%;
+    aspect-ratio: 315 / 311;
+    max-height: calc(100dvh - 320px);
+    margin-top: 14px;
+    flex: none;
+    background: url('pic/plate.png') center / 100% 100% no-repeat;
+    display: flex;
+}
+
+.rules-text {
+    flex: 1;
+    overflow-y: auto;
+    padding: 26px 24px;
+    font-size: 14px;
+    line-height: 1.45;
+    color: #14618f;
+    text-align: left;
+    -webkit-user-select: text;
+    user-select: text;
+}
+
+.rules-text b {
+    font-weight: 700;
+    color: #0f4f77;
+}
+
+/* ---------- Игровой экран ---------- */
+
+.game-top {
+    width: 100%;
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: none;
+}
+
+.logo-game {
+    width: 110px;
+    height: 49px;
+    margin-top: 0;
+}
+
+.icon-btn {
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+    transition: transform .08s ease;
+    flex: none;
+}
+
+.icon-btn img {
+    display: block;
+    width: 42px;
+    height: 45px;
+    object-fit: contain;
+}
+
+.icon-btn:active {
+    transform: scale(.94);
+}
+
+.stats {
+    width: 100%;
+    margin-top: 16px;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex: none;
+}
+
+.stat {
+    width: 150px;
+    max-width: calc(50% - 6px);
+    aspect-ratio: 150 / 62;
+    padding: 4px 6px 2px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    background: url('pic/plaque.png') center / 100% 100% no-repeat;
+}
+
+.stat-label {
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: #55768d;
+    white-space: nowrap;
+}
+
+.stat-value {
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.05;
+    color: #007bbf;
+    white-space: nowrap;
+}
+
+/* попытки в макете выделены розовым — это «штрафной» счётчик */
+.stat-value-pink {
+    color: #e95691;
+}
+
+/* ---------- Поле с карточками ---------- */
+
+.board-wrap {
+    width: 100%;
+    margin-top: 14px;
+    display: flex;
+    justify-content: center;
+    flex: none;
+}
+
+.board {
+    width: min(315px, 100%);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    touch-action: none;
+}
+
+.card {
+    position: relative;
+    aspect-ratio: 400 / 500;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+    perspective: 800px;
+    transition: transform .08s ease;
+}
+
+.card-inner {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transition: transform .35s ease;
+}
+
+.card.open .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card:not(.open):not(.matched):active {
+    transform: scale(.97);
+}
+
+.card-side {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 12px;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    pointer-events: none;
+}
+
+.card-side-face {
+    transform: rotateY(180deg);
+}
+
+/* пара найдена: лёгкий «подскок» карточки */
+.card.matched {
+    cursor: default;
+    animation: card-found .4s ease;
+}
+
+/* пара не совпала: карточки подрагивают перед тем, как закрыться */
+.card.wrong {
+    animation: card-shake .32s ease;
+}
+
+@keyframes card-found {
+    0% {
+        transform: scale(1);
+    }
+    45% {
+        transform: scale(1.07);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes card-shake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    25% {
+        transform: translateX(-3px);
+    }
+    75% {
+        transform: translateX(3px);
+    }
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ---------- Экран победы / поражения ---------- */
+
+.win-plate,
+.lose-plate {
+    width: 315px;
+    max-width: 100%;
+    margin-top: 10px;
+    flex: none;
+    background-position: center;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 26px 24px;
+}
+
+.win-plate {
+    aspect-ratio: 315 / 267;
+    gap: 28px;
+    background-image: url('pic/plate_win.png');
+}
+
+.lose-plate {
+    aspect-ratio: 315 / 311;
+    background-image: url('pic/plate.png');
+}
+
+.win-col {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-align: center;
+}
+
+.lose-text {
+    font-size: 15px;
+    line-height: 1.45;
+    color: #14618f;
+    text-align: center;
+}
+
+.lose-text b {
+    font-weight: 700;
+    color: #007bbf;
+}
+
+/* ---------- Низкие экраны телефонов ---------- */
+
+@media (max-height: 700px) {
+    .logo {
+        margin-top: 14px;
+    }
+
+    .title {
+        font-size: 34px;
+    }
+
+    .art-cover {
+        margin-top: 12px;
+    }
+
+    .game-top {
+        margin-top: 12px;
+    }
+
+    .stats {
+        margin-top: 10px;
+    }
+
+    .board-wrap {
+        margin-top: 10px;
+    }
+
+    .board {
+        width: min(285px, 100%);
+    }
+
+    .rules-plate {
+        max-height: calc(100dvh - 290px);
+    }
+}

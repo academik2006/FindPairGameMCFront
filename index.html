@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Игра «Найди пару» — Мир суши</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+<div class="app">
+
+    <!-- Экран 1: старт -->
+    <section id="screen-start" class="screen active">
+        <img class="logo" src="pic/logo.png" alt="Мир суши">
+        <h1 class="title">Найди<br>пару</h1>
+        <img class="art art-cover" src="pic/art_cards_cover.png" alt="">
+        <div class="btn-row">
+            <button id="btn-start-play" class="btn-img" type="button">
+                <img src="pic/btn_play.png" alt="Играть">
+            </button>
+            <button id="btn-start-rules" class="btn-img" type="button">
+                <img src="pic/btn_rules.png" alt="Правила">
+            </button>
+        </div>
+    </section>
+
+    <!-- Экран 2: правила -->
+    <section id="screen-rules" class="screen">
+        <img class="logo" src="pic/logo.png" alt="Мир суши">
+        <img class="art art-rules" src="pic/art_cards_rules.png" alt="">
+        <h2 class="title title-sm">Правила игры</h2>
+        <div class="rules-plate">
+            <div id="rules-text" class="rules-text"></div>
+        </div>
+        <div class="btn-row">
+            <button id="btn-rules-play" class="btn-img" type="button">
+                <img src="pic/btn_play_pink.png" alt="Играть">
+            </button>
+        </div>
+    </section>
+
+    <!-- Экран 3: игра -->
+    <section id="screen-game" class="screen">
+        <div class="game-top">
+            <button id="btn-back" class="icon-btn" type="button" aria-label="Назад">
+                <img src="pic/arrow_back.png" alt="Назад">
+            </button>
+            <img class="logo logo-game" src="pic/logo.png" alt="Мир суши">
+            <button id="btn-sound" class="icon-btn" type="button" aria-label="Звук">
+                <img id="sound-icon" src="pic/sound_on.png" alt="Звук">
+            </button>
+        </div>
+
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-label">Найдено</div>
+                <div id="stat-pairs" class="stat-value">0 / 0</div>
+            </div>
+            <div class="stat">
+                <div class="stat-label">Попытки</div>
+                <div id="stat-attempts" class="stat-value stat-value-pink">0 / 0</div>
+            </div>
+        </div>
+
+        <div class="board-wrap">
+            <div id="board" class="board"></div>
+        </div>
+    </section>
+
+    <!-- Экран 4: победа -->
+    <section id="screen-win" class="screen">
+        <img class="logo" src="pic/logo.png" alt="Мир суши">
+        <h2 class="title title-md">Поздравляем!</h2>
+        <p class="subtitle">Все пары найдены</p>
+        <img class="art art-shark" src="pic/art_shark.png" alt="">
+        <div class="win-plate">
+            <div class="win-col">
+                <div class="stat-label">Ходов</div>
+                <div id="win-moves" class="stat-value">0</div>
+            </div>
+            <div class="win-col">
+                <div class="stat-label">Осталось попыток</div>
+                <div id="win-attempts" class="stat-value stat-value-pink">0 / 0</div>
+            </div>
+        </div>
+        <div class="btn-row">
+            <button id="btn-promo" class="btn-img" type="button">
+                <img src="pic/btn_promo.png" alt="Получить промокод">
+            </button>
+        </div>
+    </section>
+
+    <!-- Экран 5: поражение -->
+    <section id="screen-lose" class="screen">
+        <img class="logo" src="pic/logo.png" alt="Мир суши">
+        <h2 class="title title-md">Попробуй<br>еще раз</h2>
+        <img class="art art-lose" src="pic/art_lose.png" alt="">
+        <div class="lose-plate">
+            <div id="lose-text" class="lose-text"></div>
+        </div>
+        <div class="btn-row">
+            <button id="btn-lose-restart" class="btn-img" type="button">
+                <img src="pic/btn_play.png" alt="Играть">
+            </button>
+            <button id="btn-lose-exit" class="btn-img" type="button">
+                <img src="pic/btn_exit.png" alt="Выйти">
+            </button>
+        </div>
+    </section>
+
+</div>
+
+<script src="config.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
