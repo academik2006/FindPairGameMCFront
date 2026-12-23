@@ -158,6 +158,15 @@ function updateTelegramBackButton() {
 
 const audioCache = {};
 
+/* play() возвращает промис, который может отклониться (автоплей в WebView) */
+function safePlay(audio) {
+  if (!audio) return;
+  try {
+    const promise = audio.play();
+    if (promise && typeof promise.catch === 'function') promise.catch(() => {});
+  } catch (e) { /* звук не критичен для игры */ }
+}
+
 function playSound(name) {
   if (!state.soundOn) return;
   const src = CONFIG.SOUNDS ? CONFIG.SOUNDS[name] : '';
@@ -168,16 +177,78 @@ function playSound(name) {
     if (!audioCache[name]) audioCache[name] = new w.Audio(src);
     const audio = audioCache[name];
     audio.currentTime = 0;
-    const promise = audio.play();
-    if (promise && typeof promise.catch === 'function') promise.catch(() => {});
+    safePlay(audio);
   } catch (e) { /* звук не критичен для игры */ }
 }
 
+/* ============================ Фоновая музыка ============================ */
+
+let musicAudio = null;
+
+function musicVolume() {
+  const v = Number(CONFIG.MUSIC_VOLUME);
+  if (!isFinite(v)) return 0.35;
+  return Math.max(0, Math.min(1, v));
+}
+
+/* Один-единственный Audio на всю игру: зацикленная мелодия */
+function getMusicAudio() {
+  const src = CONFIG.MUSIC ? String(CONFIG.MUSIC) : '';
+  if (!src) return null;
+  if (!musicAudio) {
+    const w = getWindow();
+    if (!w || typeof w.Audio !== 'function') return null;
+    try {
+      musicAudio = new w.Audio(src);
+      musicAudio.loop = true;
+      musicAudio.preload = 'auto';
+      musicAudio.volume = musicVolume();
+    } catch (e) {
+      musicAudio = null;
+    }
+  }
+  return musicAudio;
+}
+
+/* Мелодия с начала — когда начинается партия */
+function startMusic() {
+  if (!state.soundOn) return;
+  const audio = getMusicAudio();
+  if (!audio) return;
+  try { audio.currentTime = 0; } catch (e) { /* ... */ }
+  safePlay(audio);
+}
+
+/* Продолжить с места паузы — когда звук включили обратно */
+function resumeMusic() {
+  if (!state.soundOn) return;
+  safePlay(getMusicAudio());
+}
+
+function pauseMusic() {
+  if (!musicAudio) return;
+  try { musicAudio.pause(); } catch (e) { /* ... */ }
+}
+
+/* Остановить мелодию: пауза и возврат в начало (итоги партии, выход на старт) */
+function stopMusic() {
+  pauseMusic();
+  if (!musicAudio) return;
+  try { musicAudio.currentTime = 0; } catch (e) { /* ... */ }
+}
+
+/* Кнопка звука: глушит/возвращает и эффекты, и мелодию.
+ * При включении ничего не проигрываем: мелодия просто продолжает играть
+ * с того места, где её поставили на паузу. */
 function toggleSound() {
   state.soundOn = !state.soundOn;
   const icon = document.getElementById('sound-icon');
   if (icon) icon.src = state.soundOn ? 'pic/sound_on.png' : 'pic/sound_off.png';
-  if (state.soundOn) playSound('flip');
+  if (!state.soundOn) {
+    pauseMusic();
+    return;
+  }
+  if (state.screen === 'game') resumeMusic();
 }
 
 /* ============================== Отрисовка ============================== */
@@ -337,6 +408,7 @@ function markWrong(index) {
 
 function finishWin() {
   state.busy = true;
+  stopMusic();
   playSound('win');
   renderWinScreen();
   showScreen('win');
@@ -344,6 +416,7 @@ function finishWin() {
 
 function finishLose() {
   state.busy = true;
+  stopMusic();
   playSound('lose');
   renderLoseText();
   showScreen('lose');
@@ -362,7 +435,7 @@ function newGame() {
   showScreen('game');
   renderBoard();
   renderStats();
-  playSound('flip');
+  startMusic();
 }
 
 /* Выход на стартовый экран из партии (стрелка «назад» / BackButton Telegram) */
@@ -370,6 +443,7 @@ function leaveGame() {
   state.gameId += 1;
   state.busy = false;
   state.opened = [];
+  stopMusic();
   showScreen('start');
 }
 
@@ -428,6 +502,9 @@ function initApp() {
   bindClick('btn-promo', sendWinResult);
   bindClick('btn-lose-restart', newGame);
   bindClick('btn-lose-exit', exitGame);
+
+  // Мелодию создаём заранее (без play) — она подгружается, пока игрок на старте
+  getMusicAudio();
 
   showScreen('start');
 }

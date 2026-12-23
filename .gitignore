@@ -8,3 +8,7 @@ Desktop.ini
 # Временные файлы
 *.tmp
 *.log
+
+# Python (tools/make_audio.py)
+__pycache__/
+*.pyc
