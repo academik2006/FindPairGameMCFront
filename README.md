@@ -14,6 +14,7 @@ FindPairGameMCFront/
 ├── music/           # мелодия партии (wav) + звук открытия карточки (mp3, wav)
 ├── fonts/           # Commissioner (regular + bold)
 ├── tools/           # make_audio.py — генератор звуков (Python 3)
+├── tests/           # автотесты на Node.js (логика, DOM-прогон, ассеты)
 └── README.md
 ```
 
@@ -128,7 +129,18 @@ python tools/make_audio.py
 ## Автотесты
 
 Чистая логика (`createDeck`, `createCards`, `applyTurn`, `isMatch`, `isAllMatched`)
-экспортируется из `game.js` через `module.exports`:
+экспортируется из `game.js` через `module.exports`, а звук и телеграм-API в `game.js`
+подключаются только если они есть в окружении, поэтому весь фронт проверяется из
+Node.js — без браузера, без npm и без зависимостей:
+
+```bash
+node tests/logic.test.js     # логика партии: колода, пары, попытки, победа и поражение
+node tests/dom.test.js       # прогон партии на заглушке DOM: экраны, счётчики, payload боту, звук
+node tests/assets.test.js    # все картинки/звуки из html, css и config.js на месте, id сходятся
+```
+
+Каждый скрипт печатает список проверок и код возврата `1`, если что-то упало.
+Перед деплоем достаточно быстрой проверки синтаксиса:
 
 ```bash
 node --check config.js && node --check game.js
