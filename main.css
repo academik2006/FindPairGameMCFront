@@ -1,4 +1,7 @@
-/* Игра «Найди пару» — стили (мобильный экран 375×734, тянется под любой WebApp) */
+/* Игра «Найди пару» — стили.
+   Игровое поле — фиксированный макет 375×734 (как в макете): крупнее он не
+   растягивается (на десктопе просто центрируется), а если окно WebApp меньше
+   макета — пропорционально уменьшается через --app-scale (fitApp в game.js). */
 
 @font-face {
     font-family: 'Commissioner';
@@ -30,22 +33,29 @@ html, body {
 body {
     font-family: 'Commissioner', Arial, Helvetica, sans-serif;
     color: #143f6b;
+    /* поле вокруг макета (видно на десктопе и в «полях» высоких телефонов) */
     background: #fde3f0;
+    background: linear-gradient(180deg, #ffd3e7 0%, #f9e6f5 50%, #d6e4f6 100%);
     overflow: hidden;
     touch-action: manipulation;
     -webkit-user-select: none;
     user-select: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
+/* Игровое поле: ровно 375×734, не тянется на всю высоту окна */
 .app {
     position: relative;
-    width: 100%;
-    max-width: 430px;
-    height: 100vh;
-    height: 100dvh;
-    margin: 0 auto;
+    flex: none;
+    width: 375px;
+    height: 734px;
     background: url('pic/bg_cover.png') center / cover no-repeat;
     overflow: hidden;
+    transform: scale(var(--app-scale, 1));
+    transform-origin: center center;
+    box-shadow: 0 10px 30px rgba(20, 63, 107, .10);
 }
 
 /* ---------- Экраны ---------- */
@@ -184,7 +194,7 @@ body {
     width: 315px;
     max-width: 100%;
     aspect-ratio: 315 / 311;
-    max-height: calc(100dvh - 320px);
+    max-height: calc(734px - 320px);
     margin-top: 14px;
     flex: none;
     background: url('pic/plate.png') center / 100% 100% no-repeat;
@@ -445,38 +455,26 @@ body {
     color: #007bbf;
 }
 
-/* ---------- Низкие экраны телефонов ---------- */
-
-@media (max-height: 700px) {
-    .logo {
-        margin-top: 14px;
-    }
-
-    .title {
-        font-size: 34px;
-    }
-
-    .art-cover {
-        margin-top: 12px;
-    }
-
-    .game-top {
-        margin-top: 12px;
-    }
-
-    .stats {
-        margin-top: 10px;
-    }
-
-    .board-wrap {
-        margin-top: 10px;
-    }
-
-    .board {
-        width: min(285px, 100%);
-    }
-
-    .rules-plate {
-        max-height: calc(100dvh - 290px);
-    }
+/*
+ * На экране поражения внизу две кнопки, поэтому шапка чуть компактнее:
+ * так низ с кнопками остаётся на той же высоте, что и на экране победы
+ * (24px от края макета 375×734), и экран целиком влезает без прокрутки.
+ */
+#screen-lose .title-md {
+    margin-top: 10px;
 }
+
+#screen-lose .art-lose {
+    margin-top: 6px;
+}
+
+#screen-lose .btn-row {
+    gap: 10px;
+    padding-top: 12px;
+}
+
+/*
+ * Низкие экраны (например, 375×667) отдельной версткой не обслуживаются:
+ * макет всегда 375×734 и целиком уменьшается через --app-scale, поэтому
+ * все экраны на любом устройстве выглядят одинаково, как в макете.
+ */

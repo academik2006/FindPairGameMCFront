@@ -129,6 +129,41 @@ function getTg() {
   return w.Telegram.WebApp;
 }
 
+/* ======================= Размер поля (макет 375×734) ======================= */
+
+/*
+ * Поле нарисовано под 375×734 (см. .app в main.css): крупнее его не растягиваем
+ * (на десктопе макет просто стоит по центру окна), а если окно WebApp меньше
+ * макета — пропорционально уменьшаем через CSS-переменную --app-scale.
+ * Базовые размеры читаем у самого .app, чтобы не дублировать числа из стилей.
+ */
+function fitApp() {
+  if (typeof document === 'undefined' || typeof document.querySelector !== 'function') return;
+  const app = document.querySelector('.app');
+  const w = getWindow();
+  if (!app || !w) return;
+  const vw = w.innerWidth || 0;
+  const vh = w.innerHeight || 0;
+  const baseW = app.offsetWidth || 0;
+  const baseH = app.offsetHeight || 0;
+  if (!vw || !vh || !baseW || !baseH) return;
+  const scale = Math.min(1, vw / baseW, vh / baseH);
+  try {
+    app.style.setProperty('--app-scale', String(scale));
+  } catch (e) { /* в тестовом DOM стилей может не быть */ }
+}
+
+/* Пересчёт масштаба: поворот экрана, изменение окна WebApp, зум и т.п. */
+function bindResize() {
+  const w = getWindow();
+  if (!w || typeof w.addEventListener !== 'function') return;
+  w.addEventListener('resize', fitApp);
+  w.addEventListener('orientationchange', fitApp);
+  if (w.visualViewport && typeof w.visualViewport.addEventListener === 'function') {
+    w.visualViewport.addEventListener('resize', fitApp);
+  }
+}
+
 function initTelegram() {
   const tg = getTg();
   if (!tg) return;
@@ -136,6 +171,9 @@ function initTelegram() {
   try { tg.expand(); } catch (e) { /* ... */ }
   try {
     if (typeof tg.disableVerticalSwipes === 'function') tg.disableVerticalSwipes();
+  } catch (e) { /* ... */ }
+  try {
+    if (typeof tg.onEvent === 'function') tg.onEvent('viewportChanged', fitApp);
   } catch (e) { /* ... */ }
   try {
     if (tg.BackButton && typeof tg.BackButton.onClick === 'function') {
@@ -492,6 +530,8 @@ function initApp() {
   if (!document.getElementById('board')) return;
 
   initTelegram();
+  fitApp();
+  bindResize();
   renderRulesText();
 
   bindClick('btn-start-play', newGame);
